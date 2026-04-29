@@ -1,0 +1,448 @@
+/* ============================================================
+   GLOBAL STYLES
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+h3 {
+  margin: 20px 0 10px;
+  color: #1a1a1a;
+}
+
+.main-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   FORM STYLES
+   ============================================================ */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ============================================================
+   ERROR & STATUS MESSAGES
+   ============================================================ */
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+.status-message {
+  padding: 12px;
+  border-radius: 6px;
+  margin: 15px 0;
+  text-align: center;
+  display: none;
+}
+
+.status-message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  display: block;
+}
+
+.status-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  display: block;
+}
+
+/* ============================================================
+   BUTTON STYLES
+   ============================================================ */
+button {
+  padding: 12px;
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-delete {
+  background: #dc3545;
+  width: auto;
+  padding: 6px 12px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+}
+
+.btn-refresh {
+  background: #28a745;
+  margin-bottom: 15px;
+}
+
+.btn-refresh:hover {
+  background: #218838;
+}
+
+/* ============================================================
+   FEEDBACK LIST STYLES
+   ============================================================ */
+.feedback-list {
+  margin-top: 30px;
+}
+
+.feedback-item {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feedback-item h4 {
+  margin-bottom: 5px;
+  color: #007bff;
+}
+
+.feedback-item p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.feedback-item .meta {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+/* ============================================================
+   OBSERVER PATTERN - ACTIVITY LOG STYLES
+   ============================================================ */
+.activity-log {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 350px;
+  max-height: 80vh;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-log-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.activity-log-header h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.activity-log-toggle {
+  background: rgba(255,255,255,0.3);
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-log-count {
+  background: rgba(255,255,255,0.3);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.activity-log-body {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 500px;
+  transition: max-height 0.3s ease;
+}
+
+.activity-log-body.collapsed {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.activity-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  animation: slideIn 0.3s ease;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.activity-method {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-right: 8px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.method-GET {
+  background: #d4edda;
+  color: #155724;
+}
+
+.method-POST {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.method-PUT {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.method-DELETE {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.method-PATCH {
+  background: #e2d5f1;
+  color: #5a189a;
+}
+
+.activity-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.status-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status-loading {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.activity-url {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+  word-break: break-all;
+}
+
+.activity-time {
+  font-size: 10px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.activity-duration {
+  font-size: 10px;
+  color: #666;
+  margin-left: 8px;
+}
+
+.activity-empty {
+  padding: 20px;
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+}
+
+.activity-log-footer {
+  padding: 8px 15px;
+  border-top: 1px solid #eee;
+  background: #f9f9f9;
+}
+
+.btn-clear-log {
+  background: #6c757d;
+  width: 100%;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.btn-clear-log:hover {
+  background: #5a6268;
+}
+
+/* ============================================================
+   TOAST NOTIFICATION STYLES
+   ============================================================ */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 4.7s forwards;
+  min-width: 300px;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.toast-success {
+  background: #d4edda;
+  color: #155724;
+  border-left: 4px solid #28a745;
+}
+
+.toast-error {
+  background: #f8d7da;
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+.toast-info {
+  background: #cce5ff;
+  color: #004085;
+  border-left: 4px solid #007bff;
+}
+
+.toast-icon {
+  font-size: 18px;
+}
+
+.toast-message {
+  flex: 1;
+  font-size: 14px;
+}
